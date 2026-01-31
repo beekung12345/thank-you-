@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>ถึงพี่</title>
+<style>
+    body {
+        font-family: system-ui, sans-serif;
+        background: #f7f7f7;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+    .box {
+        background: white;
+        padding: 40px;
+        border-radius: 16px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        max-width: 420px;
+        width: 90%;
+    }
+    h1 {
+        font-size: 20px;
+        margin-bottom: 30px;
+    }
+    button {
+        padding: 12px 26px;
+        margin: 10px;
+        border: none;
+        border-radius: 999px;
+        font-size: 15px;
+        cursor: pointer;
+    }
+    .end {
+        background: #ffb3b3;
+    }
+    .stay {
+        background: #cce5ff;
+    }
+    .next {
+        background: #d9f2e6;
+        margin-top: 20px;
+    }
+    .result {
+        margin-top: 20px;
+        font-size: 15px;
+        color: #555;
+        line-height: 1.7;
+    }
+</style>
+</head>
+<body>
+
+<div class="box" id="box">
+    <h1>พี่คิดว่า<br>เราควรเลิกคุยกันไหม</h1>
+
+    <button class="end" onclick="endTalk()">เลิกคุย</button>
+    <button class="stay" onclick="respectDecision()">ไม่เลิกคุย</button>
+</div>
+
+<script>
+function endTalk() {
+    document.getElementById("box").innerHTML = `
+        <div class="result">
+        ขอบคุณพี่สำหรับช่วงเวลาที่ดี<br>
+        ถึงวันนี้เราจะไม่ได้ไปต่อด้วยกัน<br>
+        แต่ผมดีใจที่ครั้งหนึ่งเราเคยได้รู้จักกัน<br><br>
+        ขอให้พี่มีความสุขในเส้นทางของพี่นะ
+        </div>
+
+        <button class="next" onclick="finalMessage()">
+        จากนี้ไป พี่จะตั้งใจใช้ชีวิต<br>
+        และตั้งใจเลือกคนเข้ามาในชีวิต
+        </button>
+    `;
+}
+
+function finalMessage() {
+    document.getElementById("box").innerHTML = `
+        <div class="result">
+        ขอบคุณจากใจสำหรับทุกอย่างที่ผ่านมานะพี่<br>
+        และผมขอโทษจากใจเช่นกัน<br>
+        หากมีสิ่งใดที่ผมทำให้พี่ไม่สบายใจ<br><br>
+        ขอบคุณจริง ๆ ที่ครั้งหนึ่งเราเคยได้รู้จักกัน
+        </div>
+    `;
+}
+
+function respectDecision() {
+    document.getElementById("box").innerHTML = `
+        <div class="result">
+        ผมเคารพการตัดสินใจของพี่แล้ว<br>
+        และขอบคุณสำหรับทุกอย่างที่ผ่านมา<br><br>
+        ขอให้พี่มีความสุขเสมอ
+        </div>
+    `;
+}
+</script>
+
+</body>
+</html>
